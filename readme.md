@@ -10,24 +10,24 @@ Shared product and architecture documentation for Pocket Mint.
 
 ## Product Documentation
 
-- [Product RFC](docs/product/rfc.md)
+- [Product RFC](docs/product/product-rfc.md)
 - [Design System](docs/product/design-system.md)
+- [Component Specification](docs/product/component-spec.md)
+- [User Flows](docs/product/user-flows.md)
 
-## Planned Documentation
+## Implemented Product Capabilities
 
-- Component specification
-- User flows
-
-## Active Planning — Budgeting (next product phase, Draft)
-
-- [Budgeting Readiness Audit](docs/development/budgeting-readiness-audit.md)
-- [PD-009 — Budgeting Scope and MVP Definition](docs/product/decisions/009-budgeting-scope.md)
-- [Budgeting Calculation Specification](docs/development/budgeting-calculation-spec.md)
-- Budget screens in [Screen Specification](docs/product/screen-spec.md#budgets)
+- **Budgeting:** [PD-009](docs/product/decisions/009-budgeting-scope.md),
+  [Calculation Specification](docs/development/budgeting-calculation-spec.md),
+  [API Contract](docs/development/budgeting-api-contract.md), and
+  [Budget Screens](docs/product/screen-spec.md#budgets).
+- **Analytics v2:** [PD-028](docs/product/decisions/028-analytics-v2-architecture.md),
+  [Calculation Specification](docs/development/analytics-v2-calculation-spec.md),
+  and [API Contract](docs/development/analytics-v2-api-contract.md).
 
 ## Source-of-truth rules
 
-- Product behavior and financial rules: `docs/product/rfc.md`
+- Product behavior and financial rules: `docs/product/product-rfc.md`
 - Database implementation: backend Prisma schema
 - API implementation: backend routes and services
 - UI implementation: frontend source code

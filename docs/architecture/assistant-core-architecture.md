@@ -442,7 +442,7 @@ Every clarification (parent or child) gets its own 15-minute TTL (`CLARIFICATION
 - `POST /assistant/conversations/:conversationId/clarifications/:clarificationId/select`
 - `POST /assistant/conversations/:conversationId/clarifications/:clarificationId/cancel`
 
-Select accepts exactly one body key, `{ "optionToken": string }` (non-empty after trimming); cancel accepts an empty body. Both reject any other shape — extra keys, arrays, wrong types — with a safe `400 BAD_REQUEST` before touching the database. Full request/response shapes, the terminal-status/error-code table, and the safe `assistantState` projection are documented in [`docs/api/assistant-conversations.md`](../api/assistant-conversations.md) (backend repository), which is the canonical API-contract source for these routes.
+Select accepts exactly one body key, `{ "optionToken": string }` (non-empty after trimming); cancel accepts an empty body. Both reject any other shape — extra keys, arrays, wrong types — with a safe `400 BAD_REQUEST` before touching the database. Full request/response shapes, the terminal-status/error-code table, and the safe `assistantState` projection are documented in [`docs/api/assistant-conversations.md`](https://github.com/acuyaldi/pocket-mint-backend/blob/dev/docs/api/assistant-conversations.md) in the backend repository, which is the canonical API-contract source for these routes.
 
 ### Known limitations
 

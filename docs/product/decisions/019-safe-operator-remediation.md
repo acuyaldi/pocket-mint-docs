@@ -57,8 +57,8 @@ That triage workflow is still manual today: an operator sees a count from `opsVi
 - [PD-017 — Assistant Request-Level Idempotency & Turn Recovery](017-assistant-request-level-idempotency.md)
 - [PD-016 — Telegram Interactive Workflows](016-telegram-interactive-workflows.md)
 - [PD-015 — Durable Channel Processing](015-durable-channel-processing.md)
-- [Telegram Deployment Runbook §8 — Operator Procedures](../development/telegram-deployment-runbook.md#8-operator-procedures-phase-26b--phase-28--phase-29)
-- [Implementation Roadmap — Phase 29](../development/implementation-roadmap.md)
+- [Telegram Deployment Runbook §8 — Operator Procedures](../../development/telegram-deployment-runbook.md#8-operator-procedures-phase-26b--phase-28--phase-29)
+- [Implementation Roadmap — Phase 29](../../development/implementation-roadmap.md)
 
 ## Non-goals / explicitly out of scope
 
