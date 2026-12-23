@@ -1,13 +1,13 @@
 ---
-id: PD-010
-decision_number: "010"
+id: PD-028
+decision_number: "028"
 title: Analytics v2 Architecture
 version: "1.0"
 status: Draft
 priority: P1
 owner: Product + Engineering
 created: 2026-07-22
-updated: 2026-07-22
+updated: 2026-12-23
 
 related:
   rfc: docs/product/product-rfc.md
@@ -148,9 +148,9 @@ The product's shipped implementation (route `/analytics`, navigation label, i18n
 
 # Implementation Impact
 
-- **Frontend:** `pocket-mint-fe` branch `feature/analytics-v2` rewires the existing `/analytics` page from client-side `useAllTransactions()` computation to six dedicated `useAnalytics*` TanStack Query hooks calling the new `/api/v1/analytics` endpoints. Adds Recharts 3.10.0 as the single chart library dependency, with accessible data-table fallbacks for every visualization. Extends the existing i18n `"analytics"` namespace in both `en.json`/`id.json` with period-selector, overview, trends, categories, wallets, budget-performance, and drill-down translation keys. Reuses `BudgetStatusPill`/`BudgetProgressBar` from `app/(app)/anggaran/components/` for visual consistency.
+- **Frontend:** `pocket-mint-fe` rewires the existing `/analytics` page from client-side `useAllTransactions()` computation to six dedicated `useAnalytics*` TanStack Query hooks calling the `/api/v1/analytics` endpoints. It uses Recharts as the single chart library, provides accessible data-table fallbacks, extends the i18n `"analytics"` namespace, and reuses `BudgetStatusPill`/`BudgetProgressBar` from `app/(app)/anggaran/components/`.
 
-- **Backend:** `pocket-mint-be` branch `feature/analytics-v2` adds a focused `analytics` module (`src/domain/analyticsPeriod.ts`, `src/services/analytics-*.service.ts`, `src/controllers/analytics.controller.ts`, `src/routes/analyticsRoutes.ts`, mounted at `/api/v1/analytics`). Six endpoints: overview (with previous-period comparison and zero-baseline percentage-change handling), trends (daily/monthly bucketing, zero-filled), categories (by type with explicit Uncategorized group), wallets (per-wallet income/expense/net), budget-performance (verbatim `budgetQueryService.listActiveBudgetUsage` reuse — no separate formula), and transactions (drill-down with pagination, reusing the canonical transaction shape). A test asserts numeric parity between `GET /budgets` and `GET /analytics/budget-performance` for the same data.
+- **Backend:** `pocket-mint-be` contains the focused `analytics` module (`src/domain/analyticsPeriod.ts`, `src/services/analytics-*.service.ts`, `src/controllers/analytics.controller.ts`, `src/routes/analyticsRoutes.ts`, mounted at `/api/v1/analytics`). Six endpoints cover overview, trends, categories, wallets, budget performance, and paginated transaction drill-down. A test asserts numeric parity between `GET /budgets` and `GET /analytics/budget-performance` for the same data.
 
 - **Database:** No migration. No new indexes. The existing `[userId, date]` and `[walletId, date]` indexes were confirmed sufficient by `EXPLAIN ANALYZE` against a 100k-row seeded dataset.
 
@@ -158,7 +158,7 @@ The product's shipped implementation (route `/analytics`, navigation label, i18n
 
 - **Migration Required:** No.
 
-- **Estimated Effort:** Implemented — backend 4 commits (period resolution, overview/trends, categories/wallets/budget/drill-down, integration tests), frontend in progress on same-named branch, docs in progress.
+- **Implementation Status:** Implemented in backend and frontend; this decision and its companion specifications document the merged behavior.
 
 ---
 
@@ -184,3 +184,4 @@ The product's shipped implementation (route `/analytics`, navigation label, i18n
 | Date | Status | Notes |
 |------|--------|------|
 | 2026-07-22 | Draft | Initial creation — documents the implemented Analytics v2 architecture and terminology reconciliation. |
+| 2026-12-23 | Draft | Renumbered from conflicting PD-010 to PD-028 and reconciled implementation status; product approval status remains unchanged. |

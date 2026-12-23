@@ -8,7 +8,7 @@
 
 Phase 26B ([PD-015](015-durable-channel-processing.md)) accepted one deliberate, narrow failure mode as the price of never risking a duplicate financial mutation: a crash strictly between "operation row inserted" and "turn recorded" leaves a `ChannelInboundJob` `FAILED_TERMINAL` with `errorCategory: ambiguous_assistant_execution` (and its Phase 26A sibling, `ambiguous_callback_execution`) — a state the system deliberately refuses to resolve on its own. Phase 27 ([PD-017](017-assistant-request-level-idempotency.md)) accepted the same shape of gap for Web: a process crash between claiming an `Idempotency-Key` and resolving it leaves that row, and the `AssistantTurn` it belongs to, `RUNNING` forever.
 
-Both decisions were correct to defer automatic resolution — guessing wrong risks a duplicate financial mutation, which this system has never accepted as a tradeoff. But "defer automatic resolution" was never meant to mean "defer *discoverability*." Today, an operator's only way to learn that any of these states exist is to already know to run one of the ad hoc SQL queries in the [Telegram Deployment Runbook §8](../development/telegram-deployment-runbook.md#8-operator-procedures-phase-26b), or to be reading production logs at the moment the `channel.inbound.failed` event fires. There is no aggregate view, no standing script, no alert, and nothing that answers "is this happening right now, and how much" without a database client already open. An audit of the post-Phase-27 system ranked this the highest-leverage remaining gap: the state that most needs manual inspection is exactly the state operators currently have no dedicated way to inspect.
+Both decisions were correct to defer automatic resolution — guessing wrong risks a duplicate financial mutation, which this system has never accepted as a tradeoff. But "defer automatic resolution" was never meant to mean "defer *discoverability*." Today, an operator's only way to learn that any of these states exist is to already know to run one of the ad hoc SQL queries in the [Telegram Deployment Runbook §8](../../development/telegram-deployment-runbook.md#8-operator-procedures-phase-26b), or to be reading production logs at the moment the `channel.inbound.failed` event fires. There is no aggregate view, no standing script, no alert, and nothing that answers "is this happening right now, and how much" without a database client already open. An audit of the post-Phase-27 system ranked this the highest-leverage remaining gap: the state that most needs manual inspection is exactly the state operators currently have no dedicated way to inspect.
 
 ## Decision
 
@@ -47,8 +47,8 @@ Both decisions were correct to defer automatic resolution — guessing wrong ris
 - [PD-015 — Durable Channel Processing](015-durable-channel-processing.md)
 - [PD-017 — Assistant Request-Level Idempotency & Turn Recovery](017-assistant-request-level-idempotency.md)
 - [PD-013 — Assistant Production Observability Foundation](013-assistant-observability-foundation.md)
-- [Telegram Deployment Runbook §8 — Operator Procedures](../development/telegram-deployment-runbook.md#8-operator-procedures-phase-26b)
-- [Implementation Roadmap — Phase 28](../development/implementation-roadmap.md)
+- [Telegram Deployment Runbook §8 — Operator Procedures](../../development/telegram-deployment-runbook.md#8-operator-procedures-phase-26b)
+- [Implementation Roadmap — Phase 28](../../development/implementation-roadmap.md)
 
 ## Non-goals / explicitly out of scope
 

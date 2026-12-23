@@ -57,7 +57,11 @@ Separately, no aggregation query, notification type, or data model exists yet to
 
 # Current Situation
 
-## Current Implementation
+## Historical Implementation Baseline (before delivery)
+
+> This section records the baseline that motivated the decision. Budgeting was
+> subsequently implemented in backend and frontend and released in `0.5.0`;
+> see the History table for the delivery record.
 
 - `Category` (`pocket-mint-be/prisma/schema.prisma:101-119`) is a real, user-scoped model with a `type` (`INCOME`/`EXPENSE`) and default-seeded rows per user. No `Budget` model exists.
 - `Transaction.categoryId` links transactions to categories; `EXPENSE`/`INCOME` transactions require a category at creation.
@@ -386,9 +390,8 @@ See the [Risk Register](../../development/budgeting-calculation-spec.md#risk-reg
 
 # Follow-up Tasks
 
-- Implement Phase A: `Budget` Prisma model, migration, and calculation/query service (this iteration).
-- Schedule Phase B: Budget CRUD command service, routes, and controllers.
-- Schedule the frontend Budgets feature module and dashboard integration, gated on Phase B.
+- Keep the implemented Budget domain, API, and frontend aligned with this decision and the calculation specification.
+- Evaluate dashboard integration separately from the shipped Budget screens.
 - Schedule the notification-integration phase implementing Decision F (`BudgetThresholdEvent`, threshold evaluation), with explicit failure-isolation review.
 - Revisit `POST /categories` (custom category creation) as an independent, non-blocking candidate improvement (Decision D) if user need is validated.
 
@@ -402,3 +405,4 @@ See the [Risk Register](../../development/budgeting-calculation-spec.md#risk-reg
 | 2026-07-21 | Approved | Approved with required clarifications: five-state Budget Status (added `REACHED`, Decision E), notification failure-isolation and single-100%-threshold semantics (Decision F), category-creation deferral and application-layer expense-category enforcement (Decision D), and one-persistent-Budget-per-category uniqueness superseding the original partial-unique-index proposal (Decision L). Non-Goals text finalized in `product-rfc.md` and `vision.md`. Authorizes Phase A (domain foundation) only; Budgeting overall remains in progress. |
 | 2026-07-21 | Approved (Phase A.5 review) | Phase A.5 (UX and API contract review) completed against this decision's existing scope: [Budgeting API Contract](../../development/budgeting-api-contract.md) and [Budgeting User Journeys](../../development/budgeting-user-journeys.md) added; `screen-spec.md` updated from Draft-era language to Approved (checklist item now satisfied); Edit Budget section added. No decision content in this document changed — category-reassignment (forbidden), delete (omitted from MVP), and dashboard-integration timing (deferred) are implementation-level elaborations of already-approved Decisions E/J/L, not new product scope, recorded in full in the [Phase A.5 Design Review](../../development/budgeting-phase-a5-design-review.md). Still authorizes Phase A (domain foundation) only; Phase B (routes/controllers/CRUD) and the frontend phase remain unimplemented. |
 | 2026-07-21 | Approved (Phase B1–B3 implemented) | Phase B1 (command service), B2 (HTTP API/routes/DTO), and B3 (frontend screens, forms, navigation, API integration in `pocket-mint-fe`) are implemented per this decision's existing scope — no new decision content. B3 delivers `app/(app)/anggaran` (Budgets list with Active/Archived toggle, Budget Detail with contributing transactions), Create/Edit modals, Archive/Restore confirmations, sidebar/bottom-nav entries, and `en`/`id` localization, following Decisions E (five-state status, backend-computed), J (current-period-only, no retroactive edit), and L (one Budget row per category, archive doesn't free the slot) exactly. Dashboard integration and threshold notifications (Decision F) remain deferred to later, separately scoped phases. Budgeting remains in progress, not released. |
+| 2026-07-22 | Approved (released) | Budgeting shipped in frontend release `0.5.0`. Backend/API and frontend Budget screens are implemented; dashboard integration and threshold notifications remain separately scoped follow-up work. |

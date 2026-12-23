@@ -1,6 +1,6 @@
 # Pocket Mint Analytics v2 API Contract
 
-> Status: Implemented in `pocket-mint-be` on branch `feature/analytics-v2`, PR open against `dev`, **not merged**. Governed by [ADR-010 — Analytics v2 Architecture](../product/decisions/010-analytics-v2-architecture.md). Companion to the [Analytics v2 Calculation Specification](./analytics-v2-calculation-spec.md), which defines the underlying formulas this contract exposes.
+> Status: Implemented in `pocket-mint-be` and consumed by `pocket-mint-fe`. Governed by [PD-028 — Analytics v2 Architecture](../product/decisions/028-analytics-v2-architecture.md). Companion to the [Analytics v2 Calculation Specification](./analytics-v2-calculation-spec.md), which defines the underlying formulas this contract exposes.
 > Conventions followed (mirrors [Budgeting API Contract](./budgeting-api-contract.md)): static controller class (`AnalyticsController`, `src/controllers/analytics.controller.ts`), `sendSuccess`/`sendError` envelope, `forwardError` + typed `AnalyticsError`, `requireUser` on every route, `getAuthenticatedUserId(req)` — never a client-supplied `userId`.
 > Ground truth: `src/routes/analyticsRoutes.ts`, `src/controllers/analytics.controller.ts`, `src/services/analytics-period.ts`, `src/services/analytics-overview.service.ts`, `src/services/analytics.errors.ts` (read directly).
 
@@ -249,4 +249,4 @@ All codes follow the existing `sendError(res, message, statusCode, code)` shape.
 
 ## Frontend Consumption Status
 
-`pocket-mint-fe`'s `/analytics` page (shared-named branch `feature/analytics-v2`, PR open against `dev`) now calls all six endpoints documented above. The page is rewritten from client-side full-transaction-dump aggregation (`useAllTransactions` + `buildMonthlyFlow`/`filterTransactionsByPeriod`) to backend-authoritative aggregation via the dedicated `useAnalytics*` TanStack Query hooks. See the [Implementation Roadmap's Phase 11 section](./implementation-roadmap.md#phase-11--analytics-v2) and the [Calculation Spec's Known Limitations](./analytics-v2-calculation-spec.md#8-known-limitations-out-of-scope-for-this-phase) for the full account.
+`pocket-mint-fe`'s `/analytics` page calls all six endpoints documented above. The page uses backend-authoritative aggregation through dedicated `useAnalytics*` TanStack Query hooks instead of the earlier client-side full-transaction-dump calculation. See the [Implementation Roadmap's Phase 11 section](./implementation-roadmap.md#phase-11--analytics-v2) and the [Calculation Spec's Known Limitations](./analytics-v2-calculation-spec.md#8-known-limitations-out-of-scope-for-this-phase) for the full account.
